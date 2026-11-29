@@ -5,13 +5,14 @@ import aztech.modern_industrialization.machines.components.OverclockComponent;
 import aztech.modern_industrialization.machines.helper.SteamHelper;
 import aztech.modern_industrialization.machines.multiblocks.ShapeMatcher;
 import aztech.modern_industrialization.util.Simulation;
+import com.google.common.primitives.Ints;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.player.Player;
-import net.swedz.tesseract.neoforge.compat.mi.helper.CommonGuiComponents;
+import net.swedz.tesseract.neoforge.compat.mi.guicomponent.modularmultiblock.CommonMultiblockGuiBuilder;
 
 import java.util.List;
 
@@ -31,7 +32,10 @@ public final class SteamTieredCraftingMultiblockBlockEntity extends TieredCrafti
 		
 		this.registerComponents(overclock);
 		
-		this.registerGuiComponent(CommonGuiComponents.standardMultiblockScreen(this, crafter, isActive));
+		this.registerGuiComponent(new CommonMultiblockGuiBuilder(this)
+				.crafter(crafter)
+				.overclock(overclock)
+				.build());
 	}
 	
 	@Override
@@ -51,6 +55,12 @@ public final class SteamTieredCraftingMultiblockBlockEntity extends TieredCrafti
 				}
 			}
 		}
+	}
+	
+	@Override
+	public long getBaseMaxRecipeEu()
+	{
+		return overclock.getRecipeEu(Ints.saturatedCast(super.getBaseMaxRecipeEu()));
 	}
 	
 	@Override
