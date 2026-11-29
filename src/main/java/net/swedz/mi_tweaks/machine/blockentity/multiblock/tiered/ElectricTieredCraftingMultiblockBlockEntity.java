@@ -17,7 +17,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.player.Player;
-import net.swedz.tesseract.neoforge.compat.mi.helper.CommonGuiComponents;
+import net.swedz.tesseract.neoforge.compat.mi.guicomponent.modularmultiblock.CommonMultiblockGuiBuilder;
 import net.swedz.tesseract.neoforge.compat.mi.helper.ModularLubricantHelper;
 
 import java.util.List;
@@ -45,7 +45,9 @@ public final class ElectricTieredCraftingMultiblockBlockEntity extends TieredCra
 				.withUpgrades(upgrades)
 				.withOverdrive(overdrive));
 		
-		this.registerGuiComponent(CommonGuiComponents.standardMultiblockScreen(this, crafter, isActive));
+		this.registerGuiComponent(new CommonMultiblockGuiBuilder(this)
+				.crafter(crafter)
+				.build());
 	}
 	
 	@Override
@@ -87,9 +89,9 @@ public final class ElectricTieredCraftingMultiblockBlockEntity extends TieredCra
 	}
 	
 	@Override
-	public long getMaxRecipeEu()
+	public long getBaseMaxRecipeEu()
 	{
-		return super.getMaxRecipeEu() + upgrades.getAddMaxEUPerTick();
+		return super.getBaseMaxRecipeEu() + upgrades.getAddMaxEUPerTick();
 	}
 	
 	@Override
